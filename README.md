@@ -128,6 +128,34 @@ Here is a list of software currently installed on the PXI controller: [PXI SW Co
 - GPIB-USB-HS
 - DAQCard-6036E
 
+# Upgrade Dec 2026
+PXI-1088 chassis
+PXIe 8842 controller (Win11)
+
+
+Slot	Module	Placement rationale
+1	PXI-8842 controller	System-controller slot
+2	PXI-5402	Legacy PXI; low host-streaming demand
+3	PXI-6255	Legacy PXI; keep this as the primary high-channel-count DAQ device
+4	PXIe-6361	Direct x4 PCIe link; highest potential streaming load
+5	PXIe-4330	Low streaming bandwidth; precision bridge acquisition
+6	PXIe-6124	Direct x4 PCIe link; simultaneous high-speed acquisition
+7	PXIe-4322	Moderate waveform-streaming requirement
+8	PXI-7854R	Direct x4 PCIe link only if yours is actually a PXIe R Series variant; otherwise, legacy PXI is fine here
+9	PXI-4110	Lowest-demand module; Slot 9 supports 38 W cooling versus 58 W in Slots 2–8
+The PXIe-1088 provides direct Gen 2 x4 links in Slots 4, 6, and 8; the other peripheral slots provide x1 PCIe links. Review the PXIe-1088 backplane topology and controller-slot architecture.
+
+Important performance constraint: the PXI-6255, PXI-5402, PXI-4110, and likely the PXI-7854R use the shared legacy 32-bit PXI/PCI bus. Slot placement does not eliminate that shared-bus limit. Avoid simultaneously streaming the 6255 near its maximum aggregate rate while heavily transferring FPGA data through the 7854R.
+
+For thermal margin:
+
+Configure the chassis for the applicable 58 W cooling profile if required.
+Keep 1.75 in. (44.45 mm) clearance above, behind, and on each side; keep the underside unobstructed.
+Use filler panels for any unoccupied slot—do not leave airflow paths open.
+Keep the PXI-4110 in Slot 9; do not place a higher-power acquisition or FPGA module there.
+Route bridge-sensor wiring away from 4110 output leads and 5402/4322 analog-output cabling.
+The chassis airflow runs bottom to top, and its documented cooling and power limits are detailed in the PXIe-1088 specifications.
+
 ## Notes
 - Remote PXI devices will not be seen in Instrument Studio for Flexlogger
 - https://www.ni.com/en/support/documentation/bugs/21/ni-dcpower-21-0-known-issues.html for dcpower 
