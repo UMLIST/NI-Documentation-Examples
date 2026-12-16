@@ -1,6 +1,7 @@
 # NI-Documentation-Examples
 # Table of Contents
 [NEW PXI](#new-pxi-read-first)
+
 [About](#about)
 
 [Use Cases](#use-cases---why-and-when-should-i-use-this)
@@ -13,41 +14,54 @@
 
 
 # New PXI Read First!
-We upgraded the PXI controller and chassis in December 2026. Wohoo! Below are key things to know when getting started. Will update with more details later:
+We upgraded the PXI controller and chassis in December 2026. Wohoo! Below are key things to know when getting started.
 
-__If you need real-time capabilities (plan on running a continuous test for more than 24 hours or need control loops with real-time determinism use the old system with the Lenovo laptop). Otherwise, all new applications should use the new system.__
+__If you need real-time capabilities (run a continuous test for more than 24 hours or need control loops with real-time determinism use the old system with the Lenovo laptop). Otherwise, all new applications should use the new system.__
 
 ## Getting Started
-Username and password are printed on the label on the device.
- 
-1. Log on directly to the PXI and interact using the keyboard, mouse, and monitor
-2. Remote connect via the eth0 IP
-   1. Tested on the wired Duke network and wireless Duke Blue
-3. Remote desktop via a LAN connection using eth1 (ensure same base IP and subnet as eth1 in [Hardware](#hardware) specs below) 
+PXI is a computer with swappable instrumentation modules. Login information is printed on the label on the device. You can use the system in one of three ways:
+
+1. Log in directly using the peripheral keyboard, mouse, and monitor.
+
+If you don't want to use the peripherals/monitor, you can remote desktop. Unlike the Linux/PharLap RTOS, this device will NOT show up as a Remote System in NI MAX. 
+
+2. Remote desktop via the Duke network
+   - The device has been registered on the Duke network via its MAC address (00:80:2F:46:A6:5E / 10.237.17.25).
+   - Ensure eth0 is connected to one of the active RJ45 ports in the lab (R1J45, R1J09, and R1J07 are active)
+   - Ensure your laptop is on the Duke network. I have only tested this on the Duke wired network and Wi-Fi Dukeblue.
+3. Remote desktop via a LAN connection using eth1
+   - A static IP and subnet have been assigned to eth1
+   - Connect your PC to eth1 via an ethernet cable and your PC matches the base IP (below) and subnet 
+   - MAC1/eth1: 00:80:2F:46:A6:5F / 141.211.142.49
 
 ## Which Software Should I use?
+If you would like to use the NI DAQ/instrumentation modules, here are your software options:
 
-1. Instrument Studio
-   -  Soft front panel
-2. Flexlogger 
-   1. Simple data logging, log to file, triggering, visualization
+1. *Instrument Studio (free version)*:
+   -  If you want soft front panels for various instruments with some basic automations
+   -  Example: no-code GUI for a function generator or power supply, and visualize measurments on a oscilloscope-like graph
+2. *Flexlogger* 
+   - Simple data logging, log to file, triggering, visualization
+   - Example: no-code solution for collecting measurements and storing in a CSV file.
 3. LabVIEW
-   1. Custom software.
-4. The PXI runs Win11 IoT, so you could install other programs if desired.
+   - If you have any other need that requires custom software.
+   - Example, several devices need to talk to one another, or you have some control process, etc.
+4. You could also use Python with DAQmx to control devices, I think?
+5. Since its a fancy Windows PC, you could install other software programs, if desired. 
 
-## Hardware
+## Hardware Details
 - Chassis: PXIe-1088
     - 8 slot. 
     - See [recommended slot order](#recommended-slot-order)
     - https://www.ni.com/docs/en-US/bundle/pxie-1088-specs/page/specs.html?srsltid=AY6E960qQ45aBtVMFluV8koKy7LRNa5zMqqE0hnHklKAWt_NOONvm2Gv
 - Controller: PXIe-8842
-    - 6-core i5 embedded controller (2.6 GHz
+    - 6-core i5 embedded controller (2.6 GHz, 512 GB SSD)
     - Win11 IoT
     - Mac0/eth0: 00:80:2F:46:A6:5E / 10.237.17.25
     - Mac1/eth1: 00:80:2F:46:A6:5F / 141.211.142.49
     - https://www.ni.com/docs/en-US/bundle/pxie-8842/page/overview.html?srsltid=AY6E960mnQCcIRlZfObVoAzj057d4mLzQyzstL9sIHy3ageB2KBR2wD8 
 
-## Installed Software:
+## Software Details:
 - LabVIEW 2026 Q3
   - Drivers: DAQmx, Vision, R Series RIO, VISA, GPIB
 - Instrument Studio (free version)
@@ -56,14 +70,6 @@ Username and password are printed on the label on the device.
 - Python 3.14
 - To maintain compliance with the Duke network, the Duke installs of Big Fix and Crowdstrike must be installed and maintained
   - As of 12/16 the Crowdstrike was giving me an "installer out of date" message so that is not installed.
-
-Username and password are printed on the label on the device.
-
-- There are two ethernet ports and two MAC adddresses that allow you to connect to different subnets. One has been configured for the Duke network, the other is configured for a LAN network.
-  - eth0 (top, use with Duke wired networks): 10.237.17.25
-  - eth1 (bottom, use for local connections, Lenovo laptop): 141.211.142.49
-
-There are two ethernet ports (eth0 and eth1). Eth
 
 # About
 The purpose of this repository is to provide use cases, documentation, and examples for using the LIST lab's NI Hardware. NI (National Instruments) is a manufacturer of industry-standard test and measurement hardware and software based in Austin, TX. You might know of them as "the LabVIEW company."
