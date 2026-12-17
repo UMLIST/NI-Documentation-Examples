@@ -21,28 +21,28 @@ __If you need real-time capabilities (run a continuous test for more than 24 hou
 ## Getting Started
 PXI is a computer with swappable instrumentation modules. Login information is printed on the label on the device. You can use the system in one of three ways:
 
-1. Log in directly using the peripheral keyboard, mouse, and monitor.
+1. *Log in directly using the peripheral keyboard, mouse, and monitor.*
 
-If you don't want to use the peripherals/monitor, you can remote desktop. Unlike the Linux/PharLap RTOS, this device will NOT show up as a Remote System in NI MAX. 
+If you don't want to use the peripherals/monitor, you can remote desktop from another computer (can be Windows, macOS, Linux). Unlike the Linux/PharLap RTOS, this device will NOT show up as a Remote System in NI MAX. 
 
-2. Remote desktop from any computer via the Duke network
-   - The device has been registered on the Duke network via its MAC address (00:80:2F:46:A6:5E / 10.237.17.25).
+2. *Remote desktop from any computer via the Duke network*
+   - The device has been registered on the Duke network via one if its MAC addresses/eth0 (00:80:2F:46:A6:5E / 10.237.17.25).
    - Ensure eth0 is connected to one of the active RJ45 ports in the lab (R1J45, R1J09, and R1J07 are active)
    - Ensure your laptop is on the Duke network. I have only tested this on the Duke wired network and Wi-Fi Dukeblue.
-3. Remote desktop from any computer via a LAN connection using eth1
+3. *Remote desktop from any computer via a LAN connection*
    - A static IP and subnet have been assigned to eth1
    - Connect your PC to eth1 via an ethernet cable and your PC matches the base IP (below) and subnet 
-   - MAC1/eth1: 00:80:2F:46:A6:5F / 141.211.142.49
+   - The second MAC/eth1: 00:80:2F:46:A6:5F / 141.211.142.49
 
 ## Which Software Should I use?
 If you would like to use the NI DAQ/instrumentation modules, you have no-code and yes-code options:
 
 1. *Instrument Studio (free version)*:
-   -  If you want soft front panels for various instruments with some basic automations
-   -  Example: no-code GUI for a function generator or power supply, and visualize multifunction DAQ measurements on a oscilloscope-like graph
+   -  If you want no-code soft front panels for various instruments with some basic automations
+   -  Example: GUI for a function generator or power supply, and visualize multifunction DAQ measurements on a oscilloscope-like interface
 2. *Flexlogger* 
-   - Simple data logging, log to file, triggering, visualization
-   - Example: no-code solution for collecting measurements and storing in a CSV file.
+   - No-code data logging, log to file, triggering, visualization
+   - Example: Collecting measurements and storing in a CSV file.
 3. *LabVIEW*
    - If you have any other need that requires customized software.
    - Example, several devices need to talk to one another, or you have some control process, etc.
