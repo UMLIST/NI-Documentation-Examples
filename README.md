@@ -70,7 +70,6 @@ If you would like to use the NI DAQ/instrumentation modules, you have no-code an
 - Sourcetree/Git
 - Python 3.14
 - To maintain compliance with the Duke network, the Duke installs of Big Fix and Crowdstrike must be installed and maintained
-  - As of 12/16 the Crowdstrike was giving me an "installer out of date" message so that is not installed.
 
 # About
 The purpose of this repository is to provide use cases, documentation, and examples for using the LIST lab's NI Hardware. NI (National Instruments) is a manufacturer of industry-standard test and measurement hardware and software based in Austin, TX. You might know of them as "the LabVIEW company."
